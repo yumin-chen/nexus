@@ -1,0 +1,1 @@
+Nexus is a Shared Multi-Agent Orchestrator Kernel — a deterministic, domain-agnostic coordination layer that governs how LLM and non-LLM agents execute tasks, validate intent, and transition through states using a declarative DAG-driven lifecycle.

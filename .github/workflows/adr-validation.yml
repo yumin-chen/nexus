@@ -1,0 +1,25 @@
+name: Validate ADRs
+
+on:
+  pull_request:
+
+jobs:
+  validate-adrs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0 # Required to get all history for git diff
+
+      - name: Create input for conftest
+        run: |
+          FILES=$(git diff --name-only ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }})
+          JSON_FILES=$(echo "$FILES" | jq -R . | jq -s .)
+          JSON="{\"branch\": \"${{ github.head_ref }}\", \"files\": ${JSON_FILES}}"
+          echo "${JSON}" > input.json
+
+      - name: Run conftest
+        uses: open-policy-agent/conftest-action@v1
+        with:
+          policy: governance/policies
+          input: input.json
